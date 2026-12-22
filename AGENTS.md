@@ -21,12 +21,12 @@ all of a person's accounts together. Link: https://forums.wynncraft.com/threads/
 - Entity type filters are full-match regexes: `entity.minecraft.text_display`, not `minecraft:text_display`.
   A wrong filter returns an empty list without an error.
 - Request NBT only for `text_display` and `interaction`.
-- Count your reads. Each normal one waits for a rendered frame.
+- Count your reads. Each normal one waits for a rendered frame. Use `reads.together()` and `reads.Cached`.
 - Text looks garbled? Set the script's stdin/stdout to UTF-8 (`PYTHONUTF8=1`).
 
 ## How to work
 
-- Record real data in game before you write logic. Fakes built from guesses passed every test
+- Ask the user to run `\wynn_check`, then `\wynn_probe 30`, and read `wynn_probe.jsonl` before you write logic. Fakes built from guesses passed every test
   while the real thing failed: HP and mana were swapped for a week because both were usually full.
 - Log to a file you can read. Don't ask the user for screenshots of chat.
-- Facts and confidence levels are in `docs/FINDINGS.md`. Run `python -m unittest discover -s tests`.
+- Facts and confidence levels are in `docs/FINDINGS.md`, general advice in `docs/LESSONS.md`. Run `python -m unittest discover -s tests`.

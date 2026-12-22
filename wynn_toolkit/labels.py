@@ -24,6 +24,12 @@ def get(e, key, default=None):
     return e.get(key, default) if isinstance(e, dict) else getattr(e, key, default)
 
 
+def real_player(e):
+    """A person, not an NPC with a player model: real accounts have version-4 UUIDs."""
+    uuid = get(e, "uuid", "") or ""
+    return get(e, "type", "").endswith(".player") and len(uuid) > 14 and uuid[14] == "4"
+
+
 def badge(texts):
     """Letters of the coloured pill, U+E030..U+E049 = A..Z. "LV" on fighters, "NPC" on NPCs."""
     return "".join(chr(65 + ord(c) - 0xE030) for t in texts for c in t if 0xE030 <= ord(c) <= 0xE049)

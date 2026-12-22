@@ -26,24 +26,27 @@ Working that out took weeks of in-game recordings. This repo is the shortcut.
 - `wynn_toolkit/sidebar.py`: tracked quest, objective and coordinates
 - `wynn_toolkit/entities.py`: a small reader for entity NBT text
 - `wynn_toolkit/nav.py`: A* path finding over blocks (steps, jumps, drops, water, hazards)
+- `wynn_toolkit/reads.py`: faster reads: batching, caching, deadlines and timing
+- `wynn_toolkit/live.py`: fetches the action bar, sidebar and name tags in game
+- `wynn_check.py`: run `\wynn_check` in game to see whether everything can be read
+- `wynn_probe.py`: run `\wynn_probe 30` to record what the game shows while you play
 - `tools/build_quests.py`: builds a quest database from the Wynncraft wiki
 - `docs/FINDINGS.md`: everything learned, marked by how sure it is
+- `docs/LESSONS.md`: lessons for any Minecraft scripting project
 
-It's plain Python with no dependencies, and everything works on text and entity data you pass in.
+It's plain Python with no dependencies. `reads.py`, `live.py` and the two commands need Minescript;
+the rest works on text and entity data you pass in, so you can test it without the game.
 
 ```python
-import minescript as m
-from wynn_toolkit import labels
+from wynn_toolkit import live, hud
 
-me = m.player_position()
-near = m.entities(position=me, max_distance=16)
-tags = m.entities(position=me, max_distance=16, type="entity.minecraft.text_display", nbt=True)
-bodies = [e for e in near if not e.type.endswith("text_display")]
-for body_id, label in labels.match(bodies + tags).items():
+print(hud.vitals(live.ActionBar().read()))
+for body, label in live.nearby(16):
     print(label["kind"], label["name"], label["level"])
 ```
 
-Copy the `wynn_toolkit` folder next to your script. Run the tests with
+Copy the `wynn_toolkit` folder, `wynn_check.py` and `wynn_probe.py` into your `minescript` folder,
+then run `\wynn_check` in game. Run the offline tests with
 `python -m unittest discover -s tests`.
 
 ## Status

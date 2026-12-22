@@ -3,3 +3,4 @@ __pycache__/
 tools/cache/
 tools/quests.json
 tools/QUESTS.md
+wynn_probe.jsonl
