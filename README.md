@@ -51,7 +51,8 @@ Copy the `wynn_toolkit` folder next to your script. Run the tests with
 Recorded in December 2026 on Minecraft 1.21.11 (Fabric) with Minescript 5.0, at low levels only
 (about 1 to 6). The offline tests include real recorded action bars. These cleaned-up modules
 were extracted from a larger project and haven't themselves been run in game. Wynncraft updates can change any of this.
-Not actively maintained, so feel free to fork it.
+I'm taking a break from Wynncraft, so updates may be rare, but questions are welcome: open an
+[issue](../../issues). Forks are welcome too.
 
 ## Read the rules first
 
